@@ -1,0 +1,36 @@
+docker compose up -d
+Then open http://localhost:3000. 
+You only need docker compose up --build -d frontend 
+after you change frontend code and want to rebuild the site.
+docker compose up --build -d frontend
+
+# Frontend:  http://localhost:3000
+# API docs:  http://localhost:8000/docs
+# Health:    http://localhost:8000/api/health
+
+cd frontend
+npm.cmd install
+npm.cmd run dev
+
+If the AI is down, slow, or the model isn't downloaded, the backend returns a friendly message ("AI is currently unavailable…") 
+and the notes features keep working. GET /api/health reports whether the database and the AI are reachable.
+
+AI model	qwen2.5:1.5b
+
+AI runtime	Ollama in a container	Runs the model locally; models live in the ollama_data volume
+
+Notes features (CRUD)
+Create, edit, and view notes, each with a title and content.
+List all notes, newest first.
+Delete with a confirmation dialog.
+Search by title, content, or tags.
+A live status indicator for the database and the AI.
+
+AI features
+All AI runs locally on your computer. No online or paid AI APIs are used.
+1. Summarize (required) -	Writes a 1-3 sentence summary -	Saved to the note
+2. Suggest title -	Writes a short title (up to 8 words) -	Shown, with a one-click "Use this title"
+3. Generate tags -	Suggests 3-5 keyword tags -	Saved to the note
+4. Improve writing -	Fixes grammar and makes the note clearer -	Shown, with a one-click "Replace note content"
+5. Expand note -	Turns short bullet points into full sentences -	Shown, with a one-click "Replace note content"
+6. Ask your notes (bonus) -	Answers a question using your 15 newest notes -	Shown in an answer box
